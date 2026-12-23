@@ -17,30 +17,10 @@
         const index = Math.max(0, siblings.indexOf(el));
         if (!reduceMotion && siblings.length > 1) el.style.transitionDelay = `${Math.min(index, 6) * 70}ms`;
         el.classList.add('is-visible');
-        if (el.id === 'hero-stats') animateStats(el);
         observer.unobserve(el);
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     items.forEach(el => observer.observe(el));
-  }
-
-  // ===== Stat counters =====
-  function animateStats(root) {
-    if (reduceMotion) return;
-    root.querySelectorAll('.stat-number').forEach(node => {
-      const target = parseInt(node.dataset.target, 10);
-      const prefix = node.dataset.prefix || '';
-      const suffix = node.dataset.suffix || '';
-      const start = performance.now();
-      const duration = 1600;
-      const tick = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        node.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    });
   }
 
   // ===== Navbar: scrolled state, active link, mobile menu =====
@@ -76,24 +56,35 @@
     sections.forEach(s => spy.observe(s));
   }
 
-  // ===== Hero spotlight follows the pointer =====
-  function initSpotlight() {
-    const hero = document.getElementById('hero');
-    if (!hero || reduceMotion || !window.matchMedia('(pointer: fine)').matches) return;
-    let frame = 0;
-    hero.addEventListener('pointermove', (e) => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        const r = hero.getBoundingClientRect();
-        hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        hero.style.setProperty('--my', `${e.clientY - r.top}px`);
-        frame = 0;
-      });
+  // ===== Pause button: stops the reel and the 3D scene =====
+  function initMotionToggle() {
+    const button = document.getElementById('motion-toggle');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      const paused = document.documentElement.classList.toggle('is-paused');
+      button.setAttribute('aria-pressed', String(paused));
+      button.textContent = paused ? 'Play motion' : 'Pause motion';
+      document.dispatchEvent(new Event('motionchange'));
     });
   }
 
-  // ===== Inline YouTube players =====
+  // ===== Inline players: YouTube embeds and self-hosted clips =====
   function initVideoPlayers() {
+    document.querySelectorAll('.video-thumb[data-video-src]').forEach(thumb => {
+      const button = thumb.querySelector('.video-cover');
+      if (!button) return;
+      button.addEventListener('click', () => {
+        const video = document.createElement('video');
+        video.src = thumb.dataset.videoSrc;
+        video.controls = true;
+        video.playsInline = true;
+        video.setAttribute('aria-label', button.getAttribute('aria-label') || 'Gameplay video');
+        thumb.classList.add('is-playing');
+        thumb.appendChild(video);
+        video.focus();
+        video.play().catch(() => {}); // blocked autoplay: the controls are still there
+      });
+    });
     document.querySelectorAll('.video-thumb[data-youtube-id]').forEach(thumb => {
       const button = thumb.querySelector('.video-cover');
       if (!button) return;
@@ -121,13 +112,21 @@
       const stage = gallery.querySelector('.gallery-stage');
       const main = gallery.querySelector('.gallery-main');
       const thumbs = Array.from(gallery.querySelectorAll('.gallery-thumb'));
-      // Warm the cache so swaps are instant.
-      thumbs.forEach(t => { const img = new Image(); img.src = t.dataset.src; });
+      // Warm the cache so swaps are instant, but only once the gallery is close to the screen.
+      const warm = () => thumbs.forEach(t => { const img = new Image(); img.src = t.dataset.src; });
+      if ('IntersectionObserver' in window) {
+        const near = new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting) return;
+          near.disconnect();
+          warm();
+        }, { rootMargin: '600px 0px' });
+        near.observe(gallery);
+      } else warm();
       thumbs.forEach(thumb => {
         thumb.addEventListener('click', () => {
-          const activeIframe = stage ? stage.querySelector('iframe') : null;
-          if (activeIframe) {
-            activeIframe.remove();
+          const activePlayer = stage ? stage.querySelector('iframe, video') : null;
+          if (activePlayer) {
+            activePlayer.remove();
             stage.classList.remove('is-playing');
           } else if (thumb.classList.contains('is-active')) {
             return;
@@ -174,7 +173,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initNavbar();
-    initSpotlight();
+    initMotionToggle();
     initVideoPlayers();
     initGalleries();
     initContactForm();

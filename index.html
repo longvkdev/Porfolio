@@ -8,22 +8,29 @@
   <meta name="description" content="Senior Unity Developer with 8+ years shipping Mobile, PC and VR games with studio teams — and shipping complete products in days by directing AI coding agents.">
   <meta name="keywords" content="Unity Developer, VR Developer, Meta Quest, Photon Fusion 2, C#, AI-assisted development, Claude Code, vibe coding, Ho Chi Minh City">
   <meta name="author" content="Long Vu">
-  <meta name="theme-color" content="#07080c">
+  <meta name="theme-color" content="#4f37e6">
 
   <!-- Open Graph -->
   <meta property="og:title" content="Long Vu — Senior Unity Developer">
   <meta property="og:description" content="8+ years of studio game development across Mobile, PC and VR, plus AI-native builds shipped in days.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://longvkdev.github.io/Porfolio/">
+  <meta property="og:image" content="https://longvkdev.github.io/Porfolio/assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 
   <script>document.documentElement.classList.add('js');</script>
+  <!-- If a script fails to load, the page falls back to plain, fully visible content -->
+  <script src="script.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+  <script src="scene.js" defer onerror="document.documentElement.classList.add('no-gl')"></script>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2307080c'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23c6f432'>LV</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%234f37e6'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='%23c6f432'>LV</text></svg>">
 </head>
 <body>
 
@@ -40,8 +47,6 @@
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
-
-  <div class="bg-layer" aria-hidden="true"></div>
 
   <!-- Navigation -->
   <header class="navbar" id="navbar">
@@ -63,66 +68,74 @@
   <main>
     <!-- ===== HERO ===== -->
     <section class="hero" id="hero">
+      <canvas class="hero-canvas" id="scene" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="hero-badge reveal">
-            <span class="pulse-dot"></span>
-            Open to remote roles &amp; relocation (NZ / AU)
-          </div>
-
-          <h1 class="hero-name reveal">Long <span class="hero-name-alt">(Kyle)</span> Vu</h1>
-          <p class="hero-role reveal">Senior Unity Developer <span class="sep">/</span> VR &amp; Multiplayer</p>
-
-          <p class="hero-lede reveal">
+          <h1 class="hero-name">Long <span class="hero-name-alt">(Kyle)</span> <br>Vu</h1>
+          <p class="hero-role">Senior Unity Developer. VR &amp; multiplayer.</p>
+          <p class="hero-lede">
             8+ years shipping Mobile, PC and VR games with studio teams in Japan, Singapore and Canada —
             and now shipping <em>complete products in days</em> by directing AI coding agents.
           </p>
-
-          <div class="hero-actions reveal">
-            <a href="#studio" class="btn btn-studio">Studio work <svg class="ico"><use href="#i-arrow"/></svg></a>
+          <div class="hero-actions">
+            <a href="#studio" class="btn btn-white">Studio work <svg class="ico"><use href="#i-arrow"/></svg></a>
             <a href="#vibecoded" class="btn btn-vibe"><svg class="ico"><use href="#i-bolt"/></svg> Vibecoded builds</a>
           </div>
-
-          <dl class="hero-stats reveal" id="hero-stats">
-            <div class="stat"><dt>Years in Unity</dt><dd class="stat-number" data-target="8" data-suffix="+">8+</dd></div>
-            <div class="stat"><dt>Titles shipped</dt><dd class="stat-number" data-target="10" data-suffix="+">10+</dd></div>
-            <div class="stat"><dt>Meta VRC1 FPS</dt><dd class="stat-number" data-target="90" data-suffix="+">90+</dd></div>
-            <div class="stat"><dt>Draw calls cut</dt><dd class="stat-number" data-target="60" data-suffix="%" data-prefix="−">−60%</dd></div>
-          </dl>
+          <p class="hero-badge"><span class="pulse-dot"></span>Open to remote roles &amp; relocation (NZ / AU)</p>
         </div>
-
-        <div class="hero-terminal reveal" aria-label="Summary of portfolio tracks">
-          <div class="term-bar">
-            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-            <span class="term-title">~/long-vu — zsh</span>
+        <div class="hero-scene">
+          <div class="shapes" role="group" aria-label="Choose the 3D sculpture">
+            <button type="button" data-shape="vr" aria-pressed="true">VR</button>
+            <button type="button" data-shape="net" aria-pressed="false">Multiplayer</button>
+            <button type="button" data-shape="pad" aria-pressed="false">Mobile &amp; PC</button>
+            <button type="button" data-shape="bolt" aria-pressed="false">AI-native</button>
           </div>
-          <div class="term-body">
-            <p class="tl"><span class="t-prompt">~/long-vu $</span> ls --tracks</p>
-            <p class="tl t-head t-studio">studio/<span class="t-note">hand-coded with production teams</span></p>
-            <p class="tl"><span class="t-tree">├─</span> Shmackle<span class="t-note">Quest · VRC1 · 90+ FPS</span></p>
-            <p class="tl"><span class="t-tree">├─</span> De:Lithe · Yuru Camp△ · Quintuplets</p>
-            <p class="tl"><span class="t-tree">└─</span> Dragon Project · Pixel Town · +more</p>
-            <p class="tl t-head t-vibe">vibecoded/<span class="t-note">directed by me, built by AI agents</span></p>
-            <p class="tl"><span class="t-tree">├─</span> SHIFT//01<span class="t-time">~1 day</span><span class="t-note">Unity 6 · HDRP</span></p>
-            <p class="tl"><span class="t-tree">├─</span> TAPE MONKE<span class="t-time">3 days</span><span class="t-note">Quest 3 jam</span></p>
-            <p class="tl"><span class="t-tree">└─</span> DocuAlert → SME One<span class="t-time">live</span><span class="t-note">smeone.vn</span></p>
-            <p class="tl"><span class="t-prompt">~/long-vu $</span> verify --all</p>
-            <p class="tl t-ok"><svg class="ico"><use href="#i-check"/></svg> 72/72 FPS on Quest 3 <span class="t-sep">·</span> 260+ tests <span class="t-sep">·</span> CI green</p>
-            <p class="tl"><span class="t-prompt">~/long-vu $</span> <span class="caret"></span></p>
-          </div>
+          <p class="hud"><span class="hud-lead">Running live in your browser: </span><b><span id="hud-cubes">0</span> cubes</b>, <b>3 draw calls</b><span class="hud-fps">, <b><span id="hud-fps">60</span> FPS</b></span></p>
         </div>
       </div>
+      <dl class="hero-stats container">
+        <div class="stat"><dt>Years in Unity</dt><dd>8+</dd></div>
+        <div class="stat"><dt>Titles shipped</dt><dd>10+</dd></div>
+        <div class="stat"><dt>Meta VRC1 FPS</dt><dd>90+</dd></div>
+        <div class="stat"><dt>Draw calls cut</dt><dd>−60%</dd></div>
+      </dl>
+    </section>
 
-      <a href="#tracks" class="scroll-cue" aria-label="Scroll to the two tracks"><span></span></a>
+    <!-- ===== REEL ===== -->
+    <section class="reel" aria-label="Captures from the projects on this page">
+      <div class="reel-window">
+        <ul class="reel-track">
+          <li><a href="#shmackle"><img src="assets/reel-shmackle.webp" alt="" width="640" height="360" decoding="async"><span>Shmackle</span></a></li>
+          <li><a href="#tapemonke"><img src="assets/reel-tape1.webp" alt="" width="640" height="360" decoding="async"><span>TAPE MONKE</span></a></li>
+          <li><a href="#pocketmutation"><img src="assets/reel-pocket1.webp" alt="" width="640" height="360" decoding="async"><span>Pocket Mutation</span></a></li>
+          <li><a href="#docualert"><img src="assets/reel-sme.webp" alt="" width="640" height="360" decoding="async"><span>SME One</span></a></li>
+          <li><a href="#shmackle"><img src="assets/reel-shmackle2.webp" alt="" width="640" height="360" decoding="async"><span>Shmackle</span></a></li>
+          <li><a href="#tapemonke"><img src="assets/reel-tape2.webp" alt="" width="640" height="360" decoding="async"><span>TAPE MONKE</span></a></li>
+          <li><a href="#shift01"><img src="assets/reel-shift.webp" alt="" width="640" height="360" decoding="async"><span>SHIFT//01</span></a></li>
+          <li><a href="#pocketmutation"><img src="assets/reel-pocket2.webp" alt="" width="640" height="360" decoding="async"><span>Pocket Mutation</span></a></li>
+          <li><a href="#tapemonke"><img src="assets/reel-tape3.webp" alt="" width="640" height="360" decoding="async"><span>TAPE MONKE</span></a></li>
+          <li aria-hidden="true"><a href="#shmackle" tabindex="-1"><img src="assets/reel-shmackle.webp" alt="" width="640" height="360" decoding="async"><span>Shmackle</span></a></li>
+          <li aria-hidden="true"><a href="#tapemonke" tabindex="-1"><img src="assets/reel-tape1.webp" alt="" width="640" height="360" decoding="async"><span>TAPE MONKE</span></a></li>
+          <li aria-hidden="true"><a href="#pocketmutation" tabindex="-1"><img src="assets/reel-pocket1.webp" alt="" width="640" height="360" decoding="async"><span>Pocket Mutation</span></a></li>
+          <li aria-hidden="true"><a href="#docualert" tabindex="-1"><img src="assets/reel-sme.webp" alt="" width="640" height="360" decoding="async"><span>SME One</span></a></li>
+          <li aria-hidden="true"><a href="#shmackle" tabindex="-1"><img src="assets/reel-shmackle2.webp" alt="" width="640" height="360" decoding="async"><span>Shmackle</span></a></li>
+          <li aria-hidden="true"><a href="#tapemonke" tabindex="-1"><img src="assets/reel-tape2.webp" alt="" width="640" height="360" decoding="async"><span>TAPE MONKE</span></a></li>
+          <li aria-hidden="true"><a href="#shift01" tabindex="-1"><img src="assets/reel-shift.webp" alt="" width="640" height="360" decoding="async"><span>SHIFT//01</span></a></li>
+          <li aria-hidden="true"><a href="#pocketmutation" tabindex="-1"><img src="assets/reel-pocket2.webp" alt="" width="640" height="360" decoding="async"><span>Pocket Mutation</span></a></li>
+          <li aria-hidden="true"><a href="#tapemonke" tabindex="-1"><img src="assets/reel-tape3.webp" alt="" width="640" height="360" decoding="async"><span>TAPE MONKE</span></a></li>
+        </ul>
+      </div>
+      <div class="container reel-foot">
+        <p>Two tracks, one engineer</p>
+        <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause motion</button>
+      </div>
     </section>
 
     <!-- ===== TWO TRACKS ===== -->
     <section class="tracks" id="tracks" aria-label="Two kinds of work">
-      <div class="container">
-        <p class="eyebrow center reveal">Two tracks, one engineer</p>
         <div class="tracks-grid">
-          <a href="#studio" class="track track-studio reveal">
-            <span class="track-kicker">Track 01 · Hand-coded</span>
+          <a href="#studio" class="track track-studio">
+            <span class="track-kicker">Hand-coded</span>
             <h2>Studio Work</h2>
             <p>C# I wrote myself, shipped with production teams — VR, mobile and PC titles with real players, real deadlines and code review.</p>
             <ul class="track-facts">
@@ -132,125 +145,138 @@
             </ul>
             <span class="track-go">Explore studio work <svg class="ico"><use href="#i-arrow"/></svg></span>
           </a>
-          <a href="#vibecoded" class="track track-vibe reveal">
-            <span class="track-kicker">Track 02 · AI-native</span>
+          <a href="#vibecoded" class="track track-vibe">
+            <span class="track-kicker">AI-native</span>
             <h2>Vibecoded</h2>
             <p>Whole products built by directing AI coding agents. I write the spec, make the calls, playtest and gate every release — the agents write the code.</p>
             <ul class="track-facts">
               <li><b>~1 day</b><span>SHIFT//01</span></li>
               <li><b>3 days</b><span>TAPE MONKE</span></li>
+              <li><b>100 waves</b><span>Pocket Mutation</span></li>
               <li><b>Live</b><span>SME One</span></li>
             </ul>
             <span class="track-go">Explore AI-built projects <svg class="ico"><use href="#i-arrow"/></svg></span>
           </a>
         </div>
-      </div>
     </section>
 
     <!-- ===== STUDIO WORK ===== -->
     <section class="section studio" id="studio">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow studio-c">Track 01 — Hand-coded</p>
-          <h2 class="section-title">Studio <span class="grad-studio">Work</span></h2>
+          <h2 class="section-title">Studio Work</h2>
           <p class="section-sub">Games I engineered by hand inside professional teams: performance budgets, multiplayer sync, platform certification and code review.</p>
         </header>
 
-        <!-- Featured: Shmackle -->
-        <article class="feature-card reveal" id="shmackle">
-          <div class="feature-media video-thumb" data-youtube-id="mK0lmWvBJ6w" data-start="33">
-            <button type="button" class="video-cover" aria-label="Play Shmackle gameplay here">
-              <img src="assets/shmackle-selected-frame.png" alt="Shmackle gameplay frame: red character holding knives" loading="lazy">
-              <span class="play-btn"><svg class="ico"><use href="#i-play"/></svg></span>
-            </button>
-          </div>
-          <div class="feature-body">
-            <div class="card-meta">
-              <span class="pill pill-studio">Studio · Hand-coded</span>
-              <span class="meta-text">CurlyBlue × Squido Studio · Meta Quest · 2025–now</span>
+      </div>
+
+      <article class="world case w-red" id="shmackle">
+        <div class="container">
+          <header class="case-head reveal">
+            <div>
+              <h3>Shmackle <span class="h-sub">VR Adventure &amp; Hangout</span></h3>
             </div>
-            <h3>Shmackle — VR Adventure &amp; Hangout</h3>
-            <p>Led the rendering overhaul that took the game through Meta's VRC1 certification, and engineered networked VR mechanics with Photon Fusion 2.</p>
-            <ul class="bullets">
-              <li>Draw calls cut from 400+ to ~150 and triangles from 1M+ to ~150K — a stable 90+ FPS on Quest</li>
-              <li>Lobby banners: 50+ bone skinned meshes replaced by one vertex-shader, GPU-instanced draw call</li>
-              <li>Synced Zipline (with editor generator tool), Prop &amp; Chicken transformation, storage lockers, gear machines</li>
-              <li>Custom editor tooling for data setup and reference finding, speeding team delivery by up to 30%</li>
-            </ul>
-            <div class="stat-row">
+            <div class="case-intro">
+              <p>Led the rendering overhaul that took the game through Meta's VRC1 certification, and engineered networked VR mechanics with Photon Fusion 2.</p>
+              <div class="case-links">
+                <a href="https://www.meta.com/en-gb/experiences/shmackle/8557045787751880/" target="_blank" rel="noopener" class="btn btn-main">View on Meta Store <svg class="ico"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </header>
+          <div class="case-media reveal">
+            <div class="stage video-thumb" data-youtube-id="mK0lmWvBJ6w" data-start="33">
+              <button type="button" class="video-cover" aria-label="Play Shmackle gameplay here">
+                <img src="assets/shmackle-frame.webp" alt="Shmackle gameplay frame: red character holding knives" loading="lazy">
+                <span class="play-btn"><svg class="ico"><use href="#i-play"/></svg></span>
+              </button>
+            </div>
+          </div>
+          <div class="case-detail reveal">
+            <div>
+              <p class="meta-text"><b>Hand-coded.</b> CurlyBlue × Squido Studio · Meta Quest · 2025–now</p>
+              <ul class="bullets">
+                <li>Draw calls cut from 400+ to ~150 and triangles from 1M+ to ~150K — a stable 90+ FPS on Quest</li>
+                <li>Lobby banners: 50+ bone skinned meshes replaced by one vertex-shader, GPU-instanced draw call</li>
+                <li>Synced Zipline (with editor generator tool), Prop &amp; Chicken transformation, storage lockers, gear machines</li>
+                <li>Custom editor tooling for data setup and reference finding, speeding team delivery by up to 30%</li>
+              </ul>
+            </div>
+            <div>
+              <div class="stat-row">
               <div><b>90+</b><span>FPS · VRC1 passed</span></div>
               <div><b>−60%</b><span>draw calls</span></div>
               <div><b>1M → 150K</b><span>triangles</span></div>
+              </div>
+              <div class="tags" aria-label="Tech stack">
+                <span>Unity</span><span>C#</span><span>Photon Fusion 2</span><span>Custom Shaders</span><span>GPU Instancing</span><span>Meta Quest</span>
+              </div>
             </div>
-            <div class="tags">
-              <span>Unity</span><span>C#</span><span>Photon Fusion 2</span><span>Custom Shaders</span><span>GPU Instancing</span><span>Meta Quest</span>
-            </div>
-            <a href="https://www.meta.com/en-gb/experiences/shmackle/8557045787751880/" target="_blank" rel="noopener" class="link-cta link-studio">View on Meta Store <svg class="ico"><use href="#i-external"/></svg></a>
           </div>
-        </article>
-
-        <!-- Shmackle feature clips -->
-        <div class="subhead reveal">
-          <h3>Feature clips from Shmackle</h3>
-          <p>Systems I built, recorded in-engine. Click to play inline.</p>
+          <!-- Shmackle feature clips -->
+          <div class="subhead reveal">
+            <h3>Feature clips from Shmackle</h3>
+            <p>Systems I built, recorded in-engine. Click to play inline.</p>
+          </div>
+          <div class="clip-grid">
+            <figure class="clip reveal">
+              <div class="video-thumb" data-youtube-id="jtXIJ2DsclE">
+                <button type="button" class="video-cover" aria-label="Play VR Zipline System video">
+                  <img src="assets/clip-zipline.webp" alt="" loading="lazy">
+                  <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                </button>
+              </div>
+              <figcaption><b>VR Zipline System</b><span>Networked VR locomotion</span></figcaption>
+            </figure>
+            <figure class="clip reveal">
+              <div class="video-thumb" data-youtube-id="8Yg95NSxOB4">
+                <button type="button" class="video-cover" aria-label="Play Zipline Generator Tool video">
+                  <img src="assets/clip-zipline-tool.webp" alt="" loading="lazy">
+                  <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                </button>
+              </div>
+              <figcaption><b>Zipline Generator Tool</b><span>Custom Unity editor tooling</span></figcaption>
+            </figure>
+            <figure class="clip reveal">
+              <div class="video-thumb" data-youtube-id="HCLFAU1iLiI">
+                <button type="button" class="video-cover" aria-label="Play Networked Storage Locker video">
+                  <img src="assets/clip-locker.webp" alt="" loading="lazy">
+                  <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                </button>
+              </div>
+              <figcaption><b>Networked Storage Locker</b><span>Multiplayer sync · Photon Fusion 2</span></figcaption>
+            </figure>
+            <figure class="clip reveal">
+              <div class="video-thumb" data-youtube-id="lrdr5vF7BF0">
+                <button type="button" class="video-cover" aria-label="Play Prop and Chicken Transformation video">
+                  <img src="assets/clip-transform.webp" alt="" loading="lazy">
+                  <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                </button>
+              </div>
+              <figcaption><b>Prop &amp; Chicken Transformation</b><span>Morph shaders · VR interaction</span></figcaption>
+            </figure>
+            <figure class="clip reveal">
+              <div class="video-thumb" data-youtube-id="asTSocbpDeU">
+                <button type="button" class="video-cover" aria-label="Play Flag Wind Shader video">
+                  <img src="assets/clip-flag.webp" alt="" loading="lazy">
+                  <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                </button>
+              </div>
+              <figcaption><b>Flag Wind Shader</b><span>1 draw call · custom vertex shader</span></figcaption>
+            </figure>
+            <figure class="clip reveal">
+              <div class="video-thumb" data-youtube-id="B-vx2FroAXo">
+                <button type="button" class="video-cover" aria-label="Play Networked Gear and Drip Machines video">
+                  <img src="assets/clip-gear.webp" alt="" loading="lazy">
+                  <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                </button>
+              </div>
+              <figcaption><b>Gear &amp; Drip Machines</b><span>Synced VR gameplay</span></figcaption>
+            </figure>
+          </div>
         </div>
-        <div class="clip-grid">
-          <figure class="clip reveal">
-            <div class="video-thumb" data-youtube-id="jtXIJ2DsclE">
-              <button type="button" class="video-cover" aria-label="Play VR Zipline System video">
-                <img src="https://img.youtube.com/vi/jtXIJ2DsclE/hqdefault.jpg" alt="" loading="lazy">
-                <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
-              </button>
-            </div>
-            <figcaption><b>VR Zipline System</b><span>Networked VR locomotion</span></figcaption>
-          </figure>
-          <figure class="clip reveal">
-            <div class="video-thumb" data-youtube-id="8Yg95NSxOB4">
-              <button type="button" class="video-cover" aria-label="Play Zipline Generator Tool video">
-                <img src="https://img.youtube.com/vi/8Yg95NSxOB4/hqdefault.jpg" alt="" loading="lazy">
-                <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
-              </button>
-            </div>
-            <figcaption><b>Zipline Generator Tool</b><span>Custom Unity editor tooling</span></figcaption>
-          </figure>
-          <figure class="clip reveal">
-            <div class="video-thumb" data-youtube-id="HCLFAU1iLiI">
-              <button type="button" class="video-cover" aria-label="Play Networked Storage Locker video">
-                <img src="https://img.youtube.com/vi/HCLFAU1iLiI/hqdefault.jpg" alt="" loading="lazy">
-                <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
-              </button>
-            </div>
-            <figcaption><b>Networked Storage Locker</b><span>Multiplayer sync · Photon Fusion 2</span></figcaption>
-          </figure>
-          <figure class="clip reveal">
-            <div class="video-thumb" data-youtube-id="lrdr5vF7BF0">
-              <button type="button" class="video-cover" aria-label="Play Prop and Chicken Transformation video">
-                <img src="https://img.youtube.com/vi/lrdr5vF7BF0/hqdefault.jpg" alt="" loading="lazy">
-                <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
-              </button>
-            </div>
-            <figcaption><b>Prop &amp; Chicken Transformation</b><span>Morph shaders · VR interaction</span></figcaption>
-          </figure>
-          <figure class="clip reveal">
-            <div class="video-thumb" data-youtube-id="asTSocbpDeU">
-              <button type="button" class="video-cover" aria-label="Play Flag Wind Shader video">
-                <img src="https://img.youtube.com/vi/asTSocbpDeU/hqdefault.jpg" alt="" loading="lazy">
-                <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
-              </button>
-            </div>
-            <figcaption><b>Flag Wind Shader</b><span>1 draw call · custom vertex shader</span></figcaption>
-          </figure>
-          <figure class="clip reveal">
-            <div class="video-thumb" data-youtube-id="B-vx2FroAXo">
-              <button type="button" class="video-cover" aria-label="Play Networked Gear and Drip Machines video">
-                <img src="https://img.youtube.com/vi/B-vx2FroAXo/hqdefault.jpg" alt="" loading="lazy">
-                <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
-              </button>
-            </div>
-            <figcaption><b>Gear &amp; Drip Machines</b><span>Synced VR gameplay</span></figcaption>
-          </figure>
-        </div>
+      </article>
 
+      <div class="container">
         <!-- Other titles -->
         <div class="subhead reveal">
           <h3>More shipped titles</h3>
@@ -333,41 +359,51 @@
     </section>
 
     <!-- ===== VIBECODED ===== -->
-    <section class="section vibe" id="vibecoded">
+    <section class="vibe" id="vibecoded">
+      <div class="world w-lime vibe-head">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow vibe-c"><svg class="ico"><use href="#i-bolt"/></svg> Track 02 — AI-native</p>
-          <h2 class="section-title">Vibecoded <span class="grad-vibe">Builds</span></h2>
+          <h2 class="section-title">Vibecoded Builds</h2>
           <p class="section-sub">Projects where AI coding agents wrote the code and I acted as product owner, tech lead and QA. They show how fast an idea becomes a verified, playable or usable product — not hand-written C#.</p>
         </header>
 
         <!-- Workflow -->
         <ol class="flow reveal" aria-label="How I ship with AI agents">
           <li>
-            <span class="flow-n">01</span>
             <h4>Spec</h4>
             <p>A detailed master spec: fixed tech decisions, acceptance criteria and budgets for FPS, draw calls and test gates.</p>
           </li>
           <li>
-            <span class="flow-n">02</span>
             <h4>Delegate</h4>
             <p>Agents build gameplay, tools, art scripts and tests — headless, in batch mode, with parallel background agents.</p>
           </li>
           <li>
-            <span class="flow-n">03</span>
             <h4>Verify</h4>
             <p>Nothing counts until it is proven: automated tests, CI release gates, on-device perf bots, browser E2E.</p>
           </li>
           <li>
-            <span class="flow-n">04</span>
             <h4>Playtest &amp; direct</h4>
             <p>I play every build, write the notes and steer the next round. Taste and judgment stay human.</p>
           </li>
         </ol>
+      </div>
+      </div>
 
-        <!-- TAPE MONKE -->
-        <article class="case reveal" id="tapemonke">
-          <div class="case-media">
+      <article class="world case w-sky" id="tapemonke">
+        <div class="container">
+          <header class="case-head reveal">
+            <div>
+              <h3>TAPE MONKE</h3>
+              <p class="case-tagline">“If it moves, tape it.”</p>
+            </div>
+            <div class="case-intro">
+              <p>A single-player Quest 3 game for the studio's 3-day “Make the world your playground” jam. You're a monke with an infinite roll of tape: grab any prop, slap it onto anything and it sticks and becomes climbable — so every build is new terrain.</p>
+              <div class="case-links">
+                <a href="https://www.youtube.com/watch?v=IEp7IHUhewA" target="_blank" rel="noopener" class="btn btn-main">Watch on YouTube <svg class="ico"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </header>
+          <div class="case-media reveal">
             <div class="gallery" data-gallery>
               <div class="gallery-stage hud video-thumb" data-youtube-id="IEp7IHUhewA">
                 <button type="button" class="video-cover" aria-label="Play TAPE MONKE gameplay video">
@@ -384,37 +420,155 @@
               </div>
             </div>
           </div>
-          <div class="case-body">
-            <div class="card-meta">
-              <span class="pill pill-vibe"><svg class="ico"><use href="#i-bolt"/></svg>Vibecoded · Claude Code</span>
-              <span class="meta-text">Curly Blue VR game jam · Meta Quest 3 · Nov 2026</span>
+          <div class="case-detail reveal">
+            <div>
+              <p class="meta-text"><b>Vibecoded with Claude Code.</b> Curly Blue VR game jam · Meta Quest 3 · Nov 2026</p>
+              <ul class="bullets">
+                <li>Gorilla-arm locomotion, physics hands and a full-body IK avatar; tape and peel with cascade collapses, every strip in one GPU-instanced draw call</li>
+                <li>Studio Defense mode: gremlin waves, a 160-agent instanced horde, King Gremlin boss, AI crew fighters and first-person cinematics</li>
+                <li>Level, lighting and an original rigged Blender art kit generated from code; interactive voice tutorial and day/night cycle</li>
+                <li>Built headless (Unity batch mode + adb) with an on-device “chaos bot” logging performance on every build</li>
+              </ul>
             </div>
-            <h3>TAPE MONKE</h3>
-            <p class="case-tagline">“If it moves, tape it.”</p>
-            <p>A single-player Quest 3 game for the studio's 3-day “Make the world your playground” jam. You're a monke with an infinite roll of tape: grab any prop, slap it onto anything and it sticks and becomes climbable — so every build is new terrain.</p>
-            <ul class="bullets">
-              <li>Gorilla-arm locomotion, physics hands and a full-body IK avatar; tape and peel with cascade collapses, every strip in one GPU-instanced draw call</li>
-              <li>Studio Defense mode: gremlin waves, a 160-agent instanced horde, King Gremlin boss, AI crew fighters and first-person cinematics</li>
-              <li>Level, lighting and an original rigged Blender art kit generated from code; interactive voice tutorial and day/night cycle</li>
-              <li>Built headless (Unity batch mode + adb) with an on-device “chaos bot” logging performance on every build</li>
-            </ul>
-            <div class="stat-row vibe-stats">
+            <div>
+              <div class="stat-row">
               <div><b>3 days</b><span>jam build</span></div>
               <div><b>72/72</b><span>FPS on Quest 3</span></div>
               <div><b>~3.5 ms</b><span>GPU per frame</span></div>
               <div><b>260+</b><span>automated tests</span></div>
+              </div>
+              <p class="role"><b>My role:</b> wrote the master spec, playtested every build in the headset and turned the notes into 30+ iterations. Claude Code wrote the C#, tests, Blender scripts and perf tooling.</p>
+              <div class="tags" aria-label="Tech stack">
+                <span>Unity 6.3 LTS</span><span>URP</span><span>OpenXR</span><span>Meta XR SDK</span><span>Blender Python</span><span>Claude Code</span>
+              </div>
             </div>
-            <p class="role"><b>My role:</b> wrote the master spec, playtested every build in the headset and turned the notes into 30+ iterations. Claude Code wrote the C#, tests, Blender scripts and perf tooling.</p>
-            <div class="tags">
-              <span>Unity 6.3 LTS</span><span>URP</span><span>OpenXR</span><span>Meta XR SDK</span><span>Blender Python</span><span>Claude Code</span>
-            </div>
-            <a href="https://www.youtube.com/watch?v=IEp7IHUhewA" target="_blank" rel="noopener" class="link-cta link-vibe">Watch on YouTube <svg class="ico"><use href="#i-external"/></svg></a>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- DocuAlert / SME One -->
-        <article class="case case-flip reveal" id="docualert">
-          <div class="case-media">
+      <article class="world case w-teal" id="pocketmutation">
+        <div class="container">
+          <header class="case-head reveal">
+            <div>
+              <h3>Pocket Mutation <span class="h-sub">Bag Defense</span></h3>
+              <p class="case-tagline">“Your bag is your army.”</p>
+            </div>
+            <div class="case-intro">
+              <p>A free roguelite tower defense that runs in the browser with no download or sign-up. Instead of placing towers on a map, you pack plants into a bag: where each one fits decides which lane it guards and which neighbours it powers up.</p>
+              <div class="case-links">
+                <a href="https://creatica.itch.io/pocket-mutation" target="_blank" rel="noopener" class="btn btn-main"><svg class="ico"><use href="#i-play"/></svg> Play free on itch.io</a>
+                <a href="https://gamejolt.com/games/pocket-mutation/1131220" target="_blank" rel="noopener" class="link-cta">Game Jolt <svg class="ico"><use href="#i-external"/></svg></a>
+                <a href="https://creatica.itch.io/pocket-mutation/devlog/1898355/update-a-fairer-first-five-minutes" target="_blank" rel="noopener" class="link-cta">Latest devlog <svg class="ico"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </header>
+          <div class="case-media reveal">
+            <div class="gallery" data-gallery>
+              <div class="gallery-stage hud video-thumb" data-video-src="assets/pocketmutation-gameplay.mp4">
+                <button type="button" class="video-cover" aria-label="Play Pocket Mutation gameplay video, 17 seconds, no sound">
+                  <img class="gallery-main" src="assets/pocketmutation-cover.webp" alt="Pocket Mutation: Bag Defense key art, a hybrid dragon plant breathing fire at a giant insect boss" width="1280" height="720" loading="lazy">
+                  <span class="play-btn"><svg class="ico"><use href="#i-play"/></svg></span>
+                </button>
+                <span class="hud-chip hud-chip-end"><span class="live-dot"></span>Playable now · free on itch.io</span>
+              </div>
+              <div class="gallery-thumbs" role="group" aria-label="Pocket Mutation screenshots">
+                <button type="button" class="gallery-thumb is-active" aria-pressed="true" aria-label="Key art" data-src="assets/pocketmutation-cover.webp" data-alt="Pocket Mutation: Bag Defense key art, a hybrid dragon plant breathing fire at a giant insect boss"><img src="assets/pocketmutation-cover.webp" alt="" loading="lazy"></button>
+                <button type="button" class="gallery-thumb" aria-pressed="false" aria-label="Battle and bag" data-src="assets/pocketmutation-battle.webp" data-alt="Pocket Mutation: wave 2-7 in progress, monsters marching down six lanes while the bag of plants on the right powers the wall"><img src="assets/pocketmutation-battle.webp" alt="" loading="lazy"></button>
+                <button type="button" class="gallery-thumb" aria-pressed="false" aria-label="Boss fight" data-src="assets/pocketmutation-boss.webp" data-alt="Pocket Mutation: the enraged Blight Heart boss taking a 208k critical hit"><img src="assets/pocketmutation-boss.webp" alt="" loading="lazy"></button>
+                <button type="button" class="gallery-thumb" aria-pressed="false" aria-label="Planning phase" data-src="assets/pocketmutation-planning.webp" data-alt="Pocket Mutation: planning phase in the second chapter, with the lanes in danger marked before the wave starts"><img src="assets/pocketmutation-planning.webp" alt="" loading="lazy"></button>
+                <button type="button" class="gallery-thumb" aria-pressed="false" aria-label="Nuke" data-src="assets/pocketmutation-nuke.webp" data-alt="Pocket Mutation: a nuke clearing the lanes during wave 2-10"><img src="assets/pocketmutation-nuke.webp" alt="" loading="lazy"></button>
+                <button type="button" class="gallery-thumb" aria-pressed="false" aria-label="Merging plants" data-src="assets/pocketmutation-merge.webp" data-alt="Pocket Mutation: dragging one plant onto its twin to merge them from level 1 to level 2"><img src="assets/pocketmutation-merge.webp" alt="" loading="lazy"></button>
+                <button type="button" class="gallery-thumb" aria-pressed="false" aria-label="Hybrid fusion" data-src="assets/pocketmutation-fusion.webp" data-alt="Pocket Mutation: the reveal of a fused dragon hybrid, one of 20 hybrids"><img src="assets/pocketmutation-fusion.webp" alt="" loading="lazy"></button>
+                <button type="button" class="gallery-thumb" aria-pressed="false" aria-label="Phone layout" data-src="assets/pocketmutation-phone.webp" data-alt="Pocket Mutation: the portrait phone layout"><img src="assets/pocketmutation-phone.webp" alt="" loading="lazy"></button>
+              </div>
+            </div>
+          </div>
+          <div class="case-detail reveal">
+            <div>
+              <p class="meta-text"><b>Vibecoded with Claude Code.</b> Solo browser game · Desktop + phone · Nov–Dec 2026</p>
+              <ul class="bullets">
+                <li>Six lanes fed by a packing grid: rotate shapes, merge twins to level up, fuse species into 20 hybrids, then face 34 monster types and 10 chapter bosses</li>
+                <li>Three.js battlefield with a custom GLSL bloom and tonemapping pass; plants, monsters and bosses are painted by code on Canvas 2D</li>
+                <li>Music and sound effects synthesised with the Web Audio API, plus a lighter mode with pre-baked audio for iPhone Safari's memory limits</li>
+                <li>Online leaderboards on Cloudflare Workers and D1, with rate limits and server-side score checks</li>
+                <li>Balanced with a wave simulator and a headless-Chrome playtest bot; one Python command builds and self-checks each web-portal version</li>
+              </ul>
+            </div>
+            <div>
+              <div class="stat-row">
+              <div><b>20</b><span>hybrids to fuse</span></div>
+              <div><b>100</b><span>waves, 10 bosses</span></div>
+              <div><b>&lt;5 MB</b><span>whole game, zipped</span></div>
+              <div><b>4</b><span>languages</span></div>
+              </div>
+              <p class="role"><b>My role:</b> set the design direction, playtested the builds and steered 27 rounds of changes from my notes and bot data. Claude Code wrote the code and texts, and the code draws most of the art.</p>
+              <div class="tags" aria-label="Tech stack">
+                <span>JavaScript (ES modules)</span><span>Three.js</span><span>WebGL · GLSL</span><span>Canvas 2D</span><span>Web Audio API</span><span>HTML5 · CSS3</span><span>Cloudflare Workers</span><span>D1 (SQLite)</span><span>Python build tools</span><span>Node.js tests</span><span>Headless Chrome (CDP)</span><span>Web-portal SDKs</span><span>Claude Code</span>
+              </div>
+            </div>
+          </div>
+          <div class="case-wide">
+            <div class="subhead">
+              <h4>Gameplay Shorts</h4>
+              <p>Vertical clips from the game's YouTube channel. Click to play inline.</p>
+            </div>
+            <div class="shorts-grid">
+              <figure class="clip">
+                <div class="video-thumb" data-youtube-id="ztjqKJTAVMc">
+                  <button type="button" class="video-cover" aria-label="Play Short: Your bag is your army">
+                    <img src="assets/pocketmutation-short1.webp" alt="" width="540" height="960" loading="lazy">
+                    <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                  </button>
+                </div>
+                <figcaption><b>Your bag is your army</b><span>Pack, merge, mutate</span></figcaption>
+              </figure>
+              <figure class="clip">
+                <div class="video-thumb" data-youtube-id="nyTbcPR_tsk">
+                  <button type="button" class="video-cover" aria-label="Play Short: This dragon was 2 plants">
+                    <img src="assets/pocketmutation-short2.webp" alt="" width="540" height="960" loading="lazy">
+                    <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                  </button>
+                </div>
+                <figcaption><b>This dragon was 2 plants</b><span>Hybrid fusion</span></figcaption>
+              </figure>
+              <figure class="clip">
+                <div class="video-thumb" data-youtube-id="_dUPGDoM0YE">
+                  <button type="button" class="video-cover" aria-label="Play Short: 60 monsters, 1 wall, 1 button">
+                    <img src="assets/pocketmutation-short3.webp" alt="" width="540" height="960" loading="lazy">
+                    <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                  </button>
+                </div>
+                <figcaption><b>60 monsters. 1 button.</b><span>The nuke</span></figcaption>
+              </figure>
+              <figure class="clip">
+                <div class="video-thumb" data-youtube-id="g4HlHhNO0p8">
+                  <button type="button" class="video-cover" aria-label="Play Short: Wave 1 vs Wave 100">
+                    <img src="assets/pocketmutation-short4.webp" alt="" width="540" height="960" loading="lazy">
+                    <span class="play-btn sm"><svg class="ico"><use href="#i-play"/></svg></span>
+                  </button>
+                </div>
+                <figcaption><b>Wave 1 vs Wave 100</b><span>Late-game builds</span></figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="world case w-paper" id="docualert">
+        <div class="container">
+          <header class="case-head reveal">
+            <div>
+              <h3>DocuAlert <span class="arrow-to">→</span> SME One</h3>
+              <p class="case-tagline">“One place to run a Vietnamese small business.”</p>
+            </div>
+            <div class="case-intro">
+              <p>Started as DocuAlert, a licence-expiry alert tool for Vietnamese SMEs (fire safety, food safety, business permits), and grew into SME One — a multi-tenant operations platform, live with a no-signup demo sandbox.</p>
+              <div class="case-links">
+                <a href="https://smeone.vn/" target="_blank" rel="noopener" class="btn btn-main">Try the live demo at smeone.vn <svg class="ico"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </header>
+          <div class="case-media reveal">
             <div class="gallery" data-gallery>
               <div class="browser">
                 <div class="browser-bar">
@@ -432,78 +586,84 @@
               </div>
             </div>
           </div>
-          <div class="case-body">
-            <div class="card-meta">
-              <span class="pill pill-vibe"><svg class="ico"><use href="#i-bolt"/></svg>100% vibecoded</span>
-              <span class="meta-text">Full-stack SaaS · Web + native apps · Jul–Nov 2026</span>
+          <div class="case-detail reveal">
+            <div>
+              <p class="meta-text"><b>100% vibecoded.</b> Full-stack SaaS · Web + native apps · Jul–Nov 2026</p>
+              <ul class="bullets">
+                <li>14 ERP modules on one dataset: CRM &amp; sales, POS with VietQR, inventory &amp; purchasing, HR, attendance &amp; payroll, double-entry accounting, tasks &amp; approvals, legal documents</li>
+                <li>Multi-tenant workspaces with role permissions, audit logs and SHA-256-verified document storage</li>
+                <li>Web PWA plus a Flutter app for Windows, Android, iOS and macOS with offline reminders and push notifications</li>
+                <li>CI release gate: typecheck, API regression suites and Playwright journeys before deploys to an Nginx VPS</li>
+              </ul>
             </div>
-            <h3>DocuAlert <span class="arrow-to">→</span> SME One</h3>
-            <p class="case-tagline">“One place to run a Vietnamese small business.”</p>
-            <p>Started as DocuAlert, a licence-expiry alert tool for Vietnamese SMEs (fire safety, food safety, business permits), and grew into SME One — a multi-tenant operations platform, live with a no-signup demo sandbox.</p>
-            <ul class="bullets">
-              <li>14 ERP modules on one dataset: CRM &amp; sales, POS with VietQR, inventory &amp; purchasing, HR, attendance &amp; payroll, double-entry accounting, tasks &amp; approvals, legal documents</li>
-              <li>Multi-tenant workspaces with role permissions, audit logs and SHA-256-verified document storage</li>
-              <li>Web PWA plus a Flutter app for Windows, Android, iOS and macOS with offline reminders and push notifications</li>
-              <li>CI release gate: typecheck, API regression suites and Playwright journeys before deploys to an Nginx VPS</li>
-            </ul>
-            <div class="stat-row vibe-stats">
+            <div>
+              <div class="stat-row">
               <div><b>14</b><span>ERP modules</span></div>
               <div><b>~55K</b><span>lines of TypeScript</span></div>
               <div><b>130+</b><span>commits</span></div>
               <div><b>5</b><span>platforms</span></div>
+              </div>
+              <p class="role"><b>My role:</b> product owner and tech lead — defined scope, data model and permission rules, reviewed every change against release gates. AI coding agents wrote the code.</p>
+              <div class="tags" aria-label="Tech stack">
+                <span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind v4</span><span>Express</span><span>SQLite · Drizzle</span><span>Flutter</span><span>Playwright</span><span>GitHub Actions</span>
+              </div>
             </div>
-            <p class="role"><b>My role:</b> product owner and tech lead — defined scope, data model and permission rules, reviewed every change against release gates. AI coding agents wrote the code.</p>
-            <div class="tags">
-              <span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind v4</span><span>Express</span><span>SQLite · Drizzle</span><span>Flutter</span><span>Playwright</span><span>GitHub Actions</span>
-            </div>
-            <a href="https://smeone.vn/" target="_blank" rel="noopener" class="link-cta link-vibe">Try the live demo at smeone.vn <svg class="ico"><use href="#i-external"/></svg></a>
           </div>
-        </article>
+        </div>
+      </article>
 
-        <!-- SHIFT//01 -->
-        <article class="case reveal" id="shift01">
-          <div class="case-media">
+      <article class="world case w-kraft" id="shift01">
+        <div class="container">
+          <header class="case-head reveal">
+            <div>
+              <h3>SHIFT//01 <span class="h-sub">Fulfillment Protocol</span></h3>
+              <p class="case-tagline">“Pick, pack, seal, scan, load — against the clock.”</p>
+            </div>
+            <div class="case-intro">
+              <p>A playable first-person warehouse prototype built as a demo for an Upwork job. The first playable came together in about a day, then physical handling, hand poses and replay were refined through targeted tests.</p>
+              <div class="case-links">
+                <a href="https://youtu.be/9ZdDmSG-S7E" target="_blank" rel="noopener" class="btn btn-main">Watch on YouTube <svg class="ico"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </header>
+          <div class="case-media reveal">
             <div class="video-frame">
-              <video class="gameplay-video" controls playsinline preload="none" poster="assets/shift01-poster.svg" aria-label="SHIFT//01 gameplay highlights, 53 seconds">
+              <video class="gameplay-video" controls playsinline preload="none" poster="assets/shift01-poster.webp" aria-label="SHIFT//01 gameplay highlights, 53 seconds">
                 <source src="assets/shift01-gameplay.mp4" type="video/mp4">
                 Your browser does not support video playback. <a href="assets/shift01-gameplay.mp4">Download the gameplay video</a>.
               </video>
             </div>
           </div>
-          <div class="case-body">
-            <div class="card-meta">
-              <span class="pill pill-vibe"><svg class="ico"><use href="#i-bolt"/></svg>Vibecoded · ~1 day</span>
-              <span class="meta-text">Upwork client demo · Windows PC · Oct 2026</span>
+          <div class="case-detail reveal">
+            <div>
+              <p class="meta-text"><b>Vibecoded in about a day.</b> Upwork client demo · Windows PC · Oct 2026</p>
+              <ul class="bullets">
+                <li>65 physical goods and cartons with mass, friction and collision; procedural IK and finger poses for grabbing, rotating and side-gripping big boxes</li>
+                <li>JSON-defined tasks drive orders, timers, scoring, a local leaderboard and step-by-step guidance</li>
+                <li>Records inputs, camera and 81 tracked entities at 60 Hz; replay with seeking, an event timeline and integrity validation</li>
+              </ul>
             </div>
-            <h3>SHIFT//01 — Fulfillment Protocol</h3>
-            <p class="case-tagline">“Pick, pack, seal, scan, load — against the clock.”</p>
-            <p>A playable first-person warehouse prototype built as a demo for an Upwork job. The first playable came together in about a day, then physical handling, hand poses and replay were refined through targeted tests.</p>
-            <ul class="bullets">
-              <li>65 physical goods and cartons with mass, friction and collision; procedural IK and finger poses for grabbing, rotating and side-gripping big boxes</li>
-              <li>JSON-defined tasks drive orders, timers, scoring, a local leaderboard and step-by-step guidance</li>
-              <li>Records inputs, camera and 81 tracked entities at 60 Hz; replay with seeking, an event timeline and integrity validation</li>
-            </ul>
-            <div class="stat-row vibe-stats">
+            <div>
+              <div class="stat-row">
               <div><b>~1 day</b><span>first playable</span></div>
               <div><b>81</b><span>entities logged @ 60 Hz</span></div>
               <div><b>12,654</b><span>ticks validated</span></div>
               <div><b>18/18</b><span>Unity tests pass</span></div>
+              </div>
+              <div class="tags" aria-label="Tech stack">
+                <span>Unity 6</span><span>HDRP</span><span>PhysX</span><span>Procedural IK</span><span>Input System</span><span>UI Toolkit</span><span>Unity Test Framework</span>
+              </div>
             </div>
-            <div class="tags">
-              <span>Unity 6</span><span>HDRP</span><span>PhysX</span><span>Procedural IK</span><span>Input System</span><span>UI Toolkit</span><span>Unity Test Framework</span>
-            </div>
-            <a href="https://youtu.be/9ZdDmSG-S7E" target="_blank" rel="noopener" class="link-cta link-vibe">Watch on YouTube <svg class="ico"><use href="#i-external"/></svg></a>
           </div>
-        </article>
-      </div>
+        </div>
+      </article>
     </section>
 
     <!-- ===== EXPERIENCE ===== -->
     <section class="section experience" id="experience">
       <div class="container">
         <header class="section-head reveal">
-          <p class="eyebrow">Career</p>
-          <h2 class="section-title">Work <span class="grad-studio">Experience</span></h2>
+          <h2 class="section-title">Work Experience</h2>
         </header>
 
         <ol class="timeline">
@@ -564,8 +724,7 @@
       <div class="container">
         <div class="about-grid">
           <header class="about-intro reveal">
-            <p class="eyebrow">About</p>
-            <h2 class="section-title">Engineer first.<br><span class="grad-mix">Fast when it counts.</span></h2>
+            <h2 class="section-title">Engineer first.<br>Fast when it counts.</h2>
             <p>I'm a Senior Unity Developer who bridges creative design and hardware limits — multiplayer architecture with Photon Fusion 2, rendering optimisation and complex UI for mobile, PC and VR.</p>
             <p>In studio work I write and review the code myself. On side builds I run AI coding agents like a small team: I set the spec and the quality bar, and nothing ships without tests and real-device proof.</p>
             <ul class="facts">
@@ -626,8 +785,7 @@
       <div class="container">
         <div class="contact-panel reveal">
           <div class="contact-info">
-            <p class="eyebrow">Contact</p>
-            <h2 class="section-title">Let's build something<br><span class="grad-mix">players remember.</span></h2>
+            <h2 class="section-title">Let's build something<br>players remember.</h2>
             <p>Need a senior Unity developer for a VR, mobile or PC game, a multiplayer architect, or a working prototype by the end of the week? I'd love to hear about it.</p>
 
             <div class="channels">
@@ -664,7 +822,7 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" placeholder="Tell me about your project or role…" required></textarea>
             </div>
-            <button type="submit" class="btn btn-studio btn-submit">Send message <svg class="ico"><use href="#i-arrow"/></svg></button>
+            <button type="submit" class="btn btn-vibe btn-submit">Send message <svg class="ico"><use href="#i-arrow"/></svg></button>
             <p class="form-note">Opens your email app with the message filled in.</p>
           </form>
         </div>
@@ -682,6 +840,5 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
 </body>
 </html>
